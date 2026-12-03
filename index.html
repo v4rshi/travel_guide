@@ -229,12 +229,6 @@ header{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-
 .nav-tab:hover:not(.active){color:var(--ink);background:#f5f5f2;}
 /* App offset when nav is visible */
 #app.with-nav{height:calc(100vh - 52px);margin-top:52px;}
-/* ── Blog / Coming Soon page ─────────────────────── */
-#blog-page{display:none;position:fixed;inset:52px 0 0 0;background:var(--paper);z-index:50;}
-#blog-page.active{display:block;}
-.blog-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
-.blog-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
-.coming-soon-text{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.22em;font-size:48px;color:var(--ink);text-align:center;line-height:1.1;}
 /* ── Instagram link in card ──────────────────────── */
 .ig-link{display:inline-flex;align-items:center;gap:5px;}
 .ig-link::before{content:'';display:inline-block;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='20' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.5' cy='6.5' r='.5' fill='%23666'/%3E%3C/svg%3E") center/contain no-repeat;flex-shrink:0;}
@@ -246,23 +240,10 @@ header{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-
   .nav-tabs{width:100%;padding:8px 8px 0;gap:4px;}
   .nav-tab{flex:1;text-align:center;padding:0;font-size:11px;}
   #app.with-nav{height:calc(100vh - 52px);margin-top:52px;}
-  .coming-soon-text{font-size:28px;}
 }
 @keyframes navIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 
-/* ── Blog doodles ────────────────────────────────── */
-.dd{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;opacity:.2;}
-.dd-thin{stroke-width:1.6;}
-.dd-med{stroke-width:2.2;}
-to{transform:rotate(360deg)}}
-@media(max-width:860px){.coming-soon-text{font-size:28px;letter-spacing:.14em;}}
 
-/* ── Gallery pages ───────────────────────────────────────── */
-.gallery-page{display:none;position:fixed;inset:52px 0 0 0;background:#fff;overflow-y:auto;overflow-x:hidden;}
-.gallery-page.active{display:block;}
-.gallery-table{position:relative;min-height:calc(100vh - 104px);width:100%;padding:20px;}
-.gallery-add-btn{position:fixed;bottom:28px;right:28px;z-index:200;background:var(--ink);color:#fff;border:none;border-radius:999px;padding:12px 24px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:background .15s;}
-.gallery-add-btn:hover{background:var(--accent);}
 
 /* Polaroid */
 .polaroid{position:absolute;background:#fff;padding:12px 12px 44px;box-shadow:2px 4px 18px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.1);cursor:pointer;transition:box-shadow .2s,transform .15s;width:224px;overflow:hidden;box-sizing:border-box;}
@@ -272,43 +253,9 @@ to{transform:rotate(360deg)}}
 .polaroid-caption{font-family:'Caveat',cursive;font-size:17px;color:#444;text-align:center;padding:8px 4px 0;line-height:1.2;word-break:break-word;}
 @media(max-width:600px){.polaroid-photo{width:140px;height:140px;}.polaroid{padding:9px 9px 36px;}.polaroid-caption{font-size:14px;}}
 
-/* Upload modal */
-.gallery-modal-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);align-items:center;justify-content:center;}
-.gallery-modal-overlay.active{display:flex;}
-.gallery-modal-box{background:var(--paper);border-radius:16px;padding:28px;width:min(420px,90vw);position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);}
-.gallery-modal-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:var(--ink-soft);line-height:1;}
-.gallery-modal-close:hover{color:var(--ink);}
-.gallery-modal-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;color:var(--ink);}
-.gallery-upload-area{display:block;border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center;cursor:pointer;transition:border-color .15s;margin-bottom:14px;color:var(--ink-soft);font-size:13px;gap:10px;}
-.gallery-upload-area:hover{border-color:var(--accent);}
-#gallery-upload-preview{display:flex;flex-direction:column;align-items:center;gap:10px;}
-#gallery-upload-preview img{max-height:180px;max-width:100%;border-radius:4px;object-fit:contain;}
-.gallery-caption-input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-family:'Caveat',cursive;font-size:18px;color:var(--ink);background:var(--paper);outline:none;box-sizing:border-box;}
-.gallery-caption-input:focus{border-color:var(--accent);}
-.gallery-modal-actions{margin-top:14px;display:flex;justify-content:flex-end;}
-.gallery-modal-save{background:var(--ink);color:#fff;border:none;border-radius:8px;padding:10px 22px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s;}
-.gallery-modal-save:hover{background:var(--accent);}
 
-/* Lightbox */
-#gallery-lightbox{display:none;position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.65);backdrop-filter:blur(12px);align-items:center;justify-content:center;flex-direction:column;gap:16px;}
-#gallery-lightbox.active{display:flex;}
-.lightbox-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;}
-.lightbox-polaroid{background:#fff;padding:16px 16px 56px;box-shadow:0 24px 80px rgba(0,0,0,.5);animation:lbIn .3s cubic-bezier(.2,0,.2,1);}
-@keyframes lbIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
-.lightbox-polaroid img{display:block;max-width:min(520px,85vw);max-height:65vh;object-fit:contain;}
-.lightbox-caption{font-family:'Caveat',cursive;font-size:24px;color:#444;text-align:center;padding:10px 8px 0;}
-.lightbox-close{position:fixed;top:20px;right:20px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;width:40px;height:40px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;}
-.lightbox-close:hover{background:rgba(255,255,255,.3);}
-.lightbox-arrow{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;width:48px;height:48px;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,opacity .15s;z-index:3001;}
-.lightbox-arrow:hover{background:rgba(255,255,255,.3);}
-.lightbox-arrow-prev{left:20px;}
-.lightbox-arrow-next{right:20px;}
-.lightbox-arrow[disabled]{opacity:.2;cursor:default;pointer-events:none;}
-@media(max-width:600px){.lightbox-arrow{width:38px;height:38px;font-size:18px;}.lightbox-arrow-prev{left:8px;}.lightbox-arrow-next{right:8px;}}
-.lightbox-delete{background:rgba(255,255,255,.1);border:1px solid rgba(255,80,80,.4);color:rgba(255,120,120,1);border-radius:8px;padding:8px 18px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;cursor:pointer;transition:all .15s;}
-.lightbox-delete:hover{background:rgba(255,80,80,.2);}
 
-/* Mobile 4-tab nav */
+/* Mobile nav */
 @media(max-width:860px){
   .nav-tab{font-size:8.5px;padding:0 8px;}
   .nav-brand{display:none;}
@@ -321,12 +268,8 @@ to{transform:rotate(360deg)}}
 /* ── Per-tab accent colors (active state + hover) ────────── */
 .nav-tab[data-tab="about"].active{color:#1E2027;border-color:var(--line) var(--line) var(--paper) var(--line);box-shadow:inset 0 3px 0 0 #1E2027;}
 .nav-tab[data-tab="travel"].active{color:#4A7C59;border-color:var(--line) var(--line) var(--paper) var(--line);box-shadow:inset 0 3px 0 0 #4A7C59;}
-.nav-tab[data-tab="photography"].active{color:#C27168;border-color:var(--line) var(--line) var(--paper) var(--line);box-shadow:inset 0 3px 0 0 #C27168;}
-.nav-tab[data-tab="blog"].active{color:#B98A2E;border-color:var(--line) var(--line) var(--paper) var(--line);box-shadow:inset 0 3px 0 0 #B98A2E;}
 .nav-tab[data-tab="about"]:hover:not(.active){color:#1E2027;background:#f0ede8;}
 .nav-tab[data-tab="travel"]:hover:not(.active){color:#4A7C59;background:#eff5f0;}
-.nav-tab[data-tab="photography"]:hover:not(.active){color:#C27168;background:#fdf4f2;}
-.nav-tab[data-tab="blog"]:hover:not(.active){color:#B98A2E;background:#faf5ec;}
 /* ── About page ──────────────────────────────────────────── */
 .about-page{display:none;position:fixed;inset:52px 0 0 0;overflow-y:auto;background:var(--paper);}
 .about-page.active{display:block;}
@@ -340,22 +283,20 @@ to{transform:rotate(360deg)}}
 .about-label{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin:0;}
 .about-text{font-family:'Space Grotesk',sans-serif;font-size:15px;line-height:1.75;color:var(--ink);margin:0;font-weight:400;}
 /* About nav grid */
-.about-nav-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.about-nav-grid{display:grid;grid-template-columns:1fr;gap:14px;width:100%;}
 .about-nav-btn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:22px 24px;border:1.5px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;transition:all .2s;text-align:left;}
 .about-nav-label{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);}
 .about-nav-sub{font-family:'Space Grotesk',sans-serif;font-size:12px;color:var(--ink-soft);}
 .about-travel:hover{border-color:#4A7C59;background:#eff5f0;}.about-travel:hover .about-nav-label{color:#4A7C59;}
-.about-photo:hover{border-color:#C27168;background:#fdf4f2;}.about-photo:hover .about-nav-label{color:#C27168;}
-.about-blog:hover{border-color:#B98A2E;background:#faf5ec;}.about-blog:hover .about-nav-label{color:#B98A2E;}
 @media(max-width:600px){
   .about-wordmark{font-size:36px;}
   .about-inner{padding:40px 20px 60px;gap:28px;}
-  .about-nav-grid{grid-template-columns:1fr 1fr;}
+  .about-nav-grid{grid-template-columns:1fr;}
   .nav-replay-btn{font-size:9px;padding:5px 8px;}
 }
 
-/* ── About grid: 3-col on desktop, 2-col mobile ─────────── */
-.about-nav-grid{grid-template-columns:repeat(3,1fr);}
+/* ── About grid ─────────── */
+.about-nav-grid{grid-template-columns:1fr;}
 @media(max-width:600px){.about-nav-grid{grid-template-columns:1fr;}}
 
 /* Mobile nav with 3 tabs */
@@ -373,8 +314,6 @@ body:not(.owner) .owner-only{display:none!important;}
   <div class="nav-tabs">
     <button class="nav-tab active" data-tab="about" onclick="showTab('about')">HOME</button>
     <button class="nav-tab" data-tab="travel" onclick="showTab('travel')">TRAVEL</button>
-    <button class="nav-tab" data-tab="photography" onclick="showTab('photography')">PHOTO</button>
-    <button class="nav-tab" data-tab="blog" onclick="showTab('blog')">BLOG</button>
   </div>
 </nav>
 <a class="owner-pill owner-only" href="?edit=0" title="Switch to the visitor view">Edit mode &middot; exit</a>
@@ -1180,7 +1119,7 @@ Promise.all([openDB(),_domReady]).then(()=>{
   showTab('about');
 });
 
-const TAB_PAGES={about:'about-page',blog:'blog-page',photography:'photography-page'};
+const TAB_PAGES={about:'about-page'};
 function showTab(name){
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
   const mapTog=document.getElementById('mapToggle');
@@ -1192,7 +1131,6 @@ function showTab(name){
     setTimeout(()=>map.invalidateSize(),50);
   }else if(TAB_PAGES[name]){
     document.getElementById(TAB_PAGES[name]).classList.add('active');
-    if(name==='photography')renderGallery('photography');
   }
   window.scrollTo(0,0);
 }
@@ -1234,258 +1172,6 @@ document.getElementById('carouselOverlay').addEventListener('click',e=>{if(e.tar
 
 
 
-// ── Gallery / Polaroid system ─────────────────────────────────────────────────
-const GALLERY_KEY='curated_gallery_v1';
-let _galleryUploadPage=null;
-let _lightboxPhoto=null;
-let _lightboxPage=null;
-
-function loadGallery(){
-  try{return JSON.parse(localStorage.getItem(GALLERY_KEY)||'{"photography":[],"art":[]}');}
-  catch(e){return{photography:[],art:[]};}
-}
-function saveGalleryData(d){
-  try{localStorage.setItem(GALLERY_KEY,JSON.stringify(d));}
-  catch(e){alert('Storage full — try deleting some photos.');}
-}
-
-function seededRng(seed){
-  // Mulberry32 — outstanding avalanche for close seeds like Date.now() IDs
-  let s=seed>>>0;
-  // Pre-mix with splitmix32 to guarantee different initial state
-  s+=0x9e3779b9;s=Math.imul(s^(s>>>16),0x85ebca6b);s^=s>>>13;
-  s=Math.imul(s,0xc2b2ae35);s=(s^(s>>>16))>>>0||1;
-  return function(){
-    s+=0x6d2b79f5;
-    let t=Math.imul(s^(s>>>15),1|s);
-    t^=t+Math.imul(t^(t>>>7),61|t);
-    return((t^(t>>>14))>>>0)/4294967296;
-  };
-}
-function calcPosition(idx,existingPhotos,containerW){
-  // Legacy — positions now calculated at render time via seededRng
-  // Kept for backwards compat with any stored x/y
-  const r=Math.random;
-  return{x:40+r()*(containerW-260),y:60+r()*400,rot:(r()-.5)*24};
-}
-function renderGallery(page){
-  const data=loadGallery();
-  const photos=data[page]||[];
-  const table=document.getElementById(page+'-table');
-  if(!table)return;
-  table.innerHTML='';
-  const W=table.offsetWidth||window.innerWidth;
-  const POLL_W=220,PAD_X=Math.max(28,W*.04);
-  const POLL_H=260;
-  const cols=W>700?3:2;
-  const rows=Math.max(1,Math.ceil(photos.length/cols));
-  // Each row is ~1 photo tall + overlap allowance; cap so page doesn't stretch excessively
-  const areaH=Math.max(window.innerHeight-120,rows*POLL_H+80);
-  table.style.minHeight=areaH+'px';
-  if(photos.length===0){
-    const empty=document.createElement('div');
-    empty.style.cssText='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#bbb;pointer-events:none;';
-    const esvg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    esvg.setAttribute('width','48');esvg.setAttribute('height','48');esvg.setAttribute('viewBox','0 0 24 24');
-    esvg.setAttribute('fill','none');esvg.setAttribute('stroke','currentColor');esvg.setAttribute('stroke-width','1.2');esvg.setAttribute('stroke-linecap','round');esvg.setAttribute('stroke-linejoin','round');
-    esvg.innerHTML='<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>';
-    const etxt=document.createElement('span');
-    etxt.style.cssText='font-family:Space Grotesk,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;';
-    etxt.textContent=IS_OWNER?'Click + Add Photo to begin':'Photos coming soon';
-    empty.appendChild(esvg);empty.appendChild(etxt);
-    table.appendChild(empty);
-  }
-  photos.forEach(ph=>{
-    const pol=document.createElement('div');
-    pol.className='polaroid';
-    // Fully inline styled so original .polaroid CSS can't conflict
-    // If user dragged this photo, use their chosen position; else use seeded RNG
-    let px,py,pr;
-    if(ph.pinnedX!==undefined){
-      px=ph.pinnedX;py=ph.pinnedY;pr=ph.pinnedRot||0;
-    } else {
-      const rng=seededRng(ph.id);
-      const maxX=Math.max(POLL_W,W-POLL_W-PAD_X);
-      const maxY=Math.max(POLL_W,areaH-280);
-      px=PAD_X+rng()*Math.max(1,maxX-PAD_X);
-      py=40+rng()*Math.max(1,maxY-40);
-      pr=(rng()-.5)*28; // ±14 degrees
-    }
-    pol.style.cssText=`position:absolute;left:${px}px;top:${py}px;transform:rotate(${pr}deg);background:#fff;padding:10px 10px 42px;box-shadow:2px 4px 18px rgba(0,0,0,.18),0 1px 4px rgba(0,0,0,.1);cursor:${IS_OWNER?'grab':'pointer'};width:220px;box-sizing:border-box;overflow:hidden;transition:box-shadow .15s;`;
-    pol.onmouseenter=function(){this.style.boxShadow='4px 8px 32px rgba(0,0,0,.28)';this.style.zIndex='10';};
-    pol.onmouseleave=function(){this.style.boxShadow='2px 4px 18px rgba(0,0,0,.18)';this.style.zIndex='';};
-    const imgWrap=document.createElement('div');
-    imgWrap.style.cssText='width:200px;height:200px;overflow:hidden;';
-    const img=document.createElement('img');
-    img.src=ph.dataUrl;img.alt=ph.caption||'';img.loading='lazy';
-    img.style.cssText='width:100%;height:100%;object-fit:cover;display:block;';
-    imgWrap.appendChild(img);
-    const cap=document.createElement('div');
-    cap.style.cssText="font-family:'Caveat',cursive;font-size:17px;color:#444;text-align:center;padding:8px 4px 0;line-height:1.2;word-break:break-word;";
-    cap.textContent=ph.caption||'';
-    pol.appendChild(imgWrap);pol.appendChild(cap);
-    pol.addEventListener('click',()=>openLightbox(ph,page));
-    if(IS_OWNER)makeDraggable(pol,ph,page);
-    table.appendChild(pol);
-  });
-}
-
-let _lightboxIndex=-1;
-let _lightboxPhotos=[];
-function openLightbox(photo,page){
-  _lightboxPage=page;
-  const data=loadGallery();
-  _lightboxPhotos=data[page]||[];
-  _lightboxIndex=_lightboxPhotos.findIndex(p=>p.id===photo.id);
-  if(_lightboxIndex<0)_lightboxIndex=0;
-  _updateLightboxView();
-  document.getElementById('gallery-lightbox').classList.add('active');
-  document.body.style.overflow='hidden';
-}
-function _updateLightboxView(){
-  const photo=_lightboxPhotos[_lightboxIndex];
-  if(!photo)return;
-  _lightboxPhoto=photo;
-  const img=document.getElementById('lightbox-img');
-  img.style.opacity='0';
-  img.src=photo.dataUrl;
-  img.onload=()=>{img.style.transition='opacity .2s';img.style.opacity='1';};
-  document.getElementById('lightbox-caption').textContent=photo.caption||'';
-  const prev=document.getElementById('lightbox-prev');
-  const next=document.getElementById('lightbox-next');
-  if(prev)prev.toggleAttribute('disabled',_lightboxIndex<=0);
-  if(next)next.toggleAttribute('disabled',_lightboxIndex>=_lightboxPhotos.length-1);
-}
-function lightboxPrev(){if(_lightboxIndex>0){_lightboxIndex--;_updateLightboxView();}}
-function lightboxNext(){if(_lightboxIndex<_lightboxPhotos.length-1){_lightboxIndex++;_updateLightboxView();}}
-function closeLightbox(e){
-  if(e&&e.target!==document.getElementById('gallery-lightbox')&&e!==null)return;
-  document.getElementById('gallery-lightbox').classList.remove('active');
-  document.body.style.overflow='';
-  _lightboxPhoto=null;_lightboxPage=null;_lightboxPhotos=[];_lightboxIndex=-1;
-}
-function deleteCurrentPhoto(){
-  if(!_lightboxPhoto||!_lightboxPage)return;
-  if(!confirm('Delete this photo?'))return;
-  const data=loadGallery();
-  data[_lightboxPage]=data[_lightboxPage].filter(p=>p.id!==_lightboxPhoto.id);
-  saveGalleryData(data);
-  closeLightbox(null);
-  renderGallery(_lightboxPage);
-}
-
-function openAddPhoto(page){
-  _galleryUploadPage=page;
-  const labels={photography:'Add to Photography'};
-  document.getElementById('gallery-modal-title').textContent=labels[page]||'Add Photo';
-  document.getElementById('gallery-file-input').value='';
-  document.getElementById('gallery-caption-input').value='';
-  document.getElementById('gallery-upload-preview').innerHTML='<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Click to upload a photo</span>';
-  document.getElementById('gallery-upload-modal').classList.add('active');
-}
-function closeAddPhoto(e){
-  if(e&&e.target!==document.getElementById('gallery-upload-modal'))return;
-  document.getElementById('gallery-upload-modal').classList.remove('active');
-}
-function previewPhoto(e){
-  const file=e.target.files[0];
-  if(!file)return;
-  const reader=new FileReader();
-  reader.onload=function(ev){
-    const prev=document.getElementById('gallery-upload-preview');
-    prev.innerHTML='';
-    const img=document.createElement('img');
-    img.src=ev.target.result;
-    prev.appendChild(img);
-  };
-  reader.readAsDataURL(file);
-}
-function savePhoto(){
-  const file=document.getElementById('gallery-file-input').files[0];
-  const caption=document.getElementById('gallery-caption-input').value.trim();
-  if(!file){alert('Please select a photo first.');return;}
-  const reader=new FileReader();
-  reader.onload=function(ev){
-    // Resize to max 1000px before storing
-    const imgEl=new Image();
-    imgEl.onload=function(){
-      const MAX=1000;
-      let w=imgEl.width,h=imgEl.height;
-      if(w>MAX||h>MAX){if(w>h){h=Math.round(h*MAX/w);w=MAX;}else{w=Math.round(w*MAX/h);h=MAX;}}
-      const cv=document.createElement('canvas');
-      cv.width=w;cv.height=h;
-      cv.getContext('2d').drawImage(imgEl,0,0,w,h);
-      const dataUrl=cv.toDataURL('image/jpeg',.85);
-      const data=loadGallery();
-      const existing=data[_galleryUploadPage]||[];
-      const tableW=document.getElementById(_galleryUploadPage+'-table')?.offsetWidth||window.innerWidth;
-      const pos=calcPosition(existing.length,existing,tableW);
-      data[_galleryUploadPage]=[...existing,{id:Date.now(),dataUrl,caption,x:pos.x,y:pos.y,rot:pos.rot}];
-      saveGalleryData(data);
-      renderGallery(_galleryUploadPage);
-      document.getElementById('gallery-upload-modal').classList.remove('active');
-    };
-    imgEl.src=ev.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-// Keyboard: Escape closes lightbox/modal
-function makeDraggable(el,photo,page){
-  let dragging=false,startX,startY,origL,origT;
-  function getLeftTop(){
-    return{l:parseFloat(el.style.left)||0,t:parseFloat(el.style.top)||0};
-  }
-  function onDown(e){
-    if(e.button>0&&e.pointerType==='mouse')return;
-    e.preventDefault();
-    const lt=getLeftTop();origL=lt.l;origT=lt.t;
-    startX=e.clientX;startY=e.clientY;
-    dragging=false;
-    el.setPointerCapture(e.pointerId);
-  }
-  function onMove(e){
-    if(!el.hasPointerCapture(e.pointerId))return;
-    const dx=e.clientX-startX,dy=e.clientY-startY;
-    if(!dragging&&(Math.abs(dx)>6||Math.abs(dy)>6)){
-      dragging=true;
-      el.style.cursor='grabbing';
-      el.style.zIndex='200';
-      el.style.boxShadow='8px 20px 48px rgba(0,0,0,.32)';
-      el.style.transition='box-shadow .15s';
-    }
-    if(dragging){el.style.left=(origL+dx)+'px';el.style.top=(origT+dy)+'px';}
-  }
-  function onUp(e){
-    if(!el.hasPointerCapture(e.pointerId))return;
-    el.releasePointerCapture(e.pointerId);
-    if(dragging){
-      const newX=parseFloat(el.style.left)||0;
-      const newY=parseFloat(el.style.top)||0;
-      el.style.cursor='grab';el.style.zIndex='';
-      el.style.boxShadow='2px 4px 18px rgba(0,0,0,.18),0 1px 4px rgba(0,0,0,.1)';
-      // Extract rotation from transform
-      const m=el.style.transform.match(/rotate\(([^)]+)\)/);
-      const rot=m?parseFloat(m[1]):0;
-      // Save pinned position
-      const d=loadGallery();
-      const p=(d[page]||[]).find(p=>p.id===photo.id);
-      if(p){p.pinnedX=newX;p.pinnedY=newY;p.pinnedRot=rot;saveGalleryData(d);}
-    }
-    dragging=false;
-  }
-  function onClick(e){if(dragging){e.stopPropagation();dragging=false;}}
-  el.addEventListener('pointerdown',onDown);
-  el.addEventListener('pointermove',onMove);
-  el.addEventListener('pointerup',onUp);
-  el.addEventListener('click',onClick,true);
-}
-
-document.addEventListener('keydown',function(e){
-  const lbActive=document.getElementById('gallery-lightbox').classList.contains('active');
-  if(e.key==='Escape'){closeLightbox(null);document.getElementById('gallery-upload-modal').classList.remove('active');}
-  if(lbActive&&e.key==='ArrowLeft')lightboxPrev();
-  if(lbActive&&e.key==='ArrowRight')lightboxNext();
-});
 
 
 
@@ -1494,159 +1180,6 @@ document.addEventListener('keydown',function(e){
 
 
 </script>
-<div id="blog-page">
-  <div class="blog-bg">
-    <svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- coffee cup -->
-      <g transform="translate(95,115)">
-        <path class="dd dd-med" d="M-32 -10 L-36 42 Q0 52 36 42 L32 -10 Z"/>
-        <path class="dd dd-med" d="M32 2 Q50 2 50 20 Q50 38 32 38"/>
-        <ellipse class="dd dd-med" cx="0" cy="46" rx="38" ry="9"/>
-        <path class="dd dd-thin" d="M-10 -18 Q-8 -28 -10 -40"/>
-        <path class="dd dd-thin" d="M0 -20 Q2 -30 0 -42"/>
-        <path class="dd dd-thin" d="M10 -18 Q12 -28 10 -40"/>
-      </g>
-      <!-- sparkle top-left-mid -->
-      <g transform="translate(300,88)">
-        <path class="dd dd-med" d="M0 -22 L2.5 -2.5 L22 0 L2.5 2.5 L0 22 L-2.5 2.5 L-22 0 L-2.5 -2.5 Z"/>
-      </g>
-      <!-- airplane -->
-      <g transform="translate(500,78)">
-        <path class="dd dd-med" d="M-55 0 L55 0"/>
-        <path class="dd dd-med" d="M-12 0 L-32 -22 L12 -8"/>
-        <path class="dd dd-med" d="M-12 0 L-32 22 L12 8"/>
-        <path class="dd dd-med" d="M44 0 L56 -11 L50 0 L56 11 Z"/>
-        <path class="dd dd-thin" stroke-dasharray="6 5" d="M-72 8 Q-50 5 -20 8 Q10 11 30 7"/>
-      </g>
-      <!-- camera -->
-      <g transform="translate(858,118)">
-        <rect class="dd dd-med" x="-52" y="-34" width="104" height="74" rx="9"/>
-        <circle class="dd dd-med" cx="0" cy="8" r="26"/>
-        <circle class="dd dd-thin" cx="0" cy="8" r="17"/>
-        <circle class="dd dd-thin" cx="0" cy="8" r="8"/>
-        <rect class="dd dd-thin" x="22" y="-46" width="24" height="16" rx="5"/>
-        <circle class="dd dd-thin" cx="-34" cy="-20" r="6"/>
-      </g>
-      <!-- pencil left -->
-      <g transform="translate(48,340) rotate(-30)">
-        <rect class="dd dd-med" x="-11" y="-64" width="22" height="108"/>
-        <path class="dd dd-med" d="M-11 44 L0 66 L11 44"/>
-        <rect class="dd dd-thin" x="-11" y="-76" width="22" height="16" rx="3"/>
-        <line class="dd dd-thin" x1="-11" y1="-35" x2="11" y2="-35"/>
-      </g>
-      <!-- globe bottom-left -->
-      <g transform="translate(110,520)">
-        <circle class="dd dd-med" cx="0" cy="0" r="62"/>
-        <ellipse class="dd dd-thin" cx="0" cy="0" rx="62" ry="26" transform="rotate(55)"/>
-        <ellipse class="dd dd-thin" cx="0" cy="0" rx="62" ry="26" transform="rotate(-55)"/>
-        <line class="dd dd-thin" x1="0" y1="-62" x2="0" y2="62"/>
-        <line class="dd dd-thin" x1="-62" y1="0" x2="62" y2="0"/>
-      </g>
-      <!-- croissant bottom-centre-left -->
-      <g transform="translate(330,548)">
-        <path class="dd dd-med" d="M-52 8 Q-38 -34 0 -22 Q38 -34 52 8 Q32 32 0 22 Q-32 32 -52 8 Z"/>
-        <path class="dd dd-thin" d="M-28 -14 Q-10 -28 12 -22"/>
-        <path class="dd dd-thin" d="M-42 2 Q-24 -14 -2 -8"/>
-      </g>
-      <!-- pin -->
-      <g transform="translate(686,102)">
-        <circle class="dd dd-med" cx="0" cy="-22" r="24"/>
-        <circle class="dd dd-thin" cx="0" cy="-22" r="11"/>
-        <path class="dd dd-med" d="M-17 -5 Q0 22 0 34 Q0 22 17 -5"/>
-      </g>
-      <!-- book right -->
-      <g transform="translate(888,376)">
-        <path class="dd dd-med" d="M0 -44 Q-46 -50 -78 -38 L-78 44 Q-46 32 0 38 Z"/>
-        <path class="dd dd-med" d="M0 -44 Q46 -50 78 -38 L78 44 Q46 32 0 38 Z"/>
-        <line class="dd dd-thin" x1="0" y1="-44" x2="0" y2="38"/>
-        <line class="dd dd-thin" x1="-58" y1="-22" x2="-14" y2="-24"/>
-        <line class="dd dd-thin" x1="-58" y1="-8" x2="-14" y2="-10"/>
-        <line class="dd dd-thin" x1="-58" y1="6" x2="-14" y2="4"/>
-        <line class="dd dd-thin" x1="14" y1="-22" x2="58" y2="-24"/>
-        <line class="dd dd-thin" x1="14" y1="-8" x2="58" y2="-10"/>
-        <line class="dd dd-thin" x1="14" y1="6" x2="58" y2="4"/>
-      </g>
-      <!-- hearts -->
-      <g transform="translate(196,462)" style="animation-delay:1.2s">
-        <path class="dd dd-thin" d="M0 12 Q-20 -2 -20 -16 Q-20 -30 0 -20 Q20 -30 20 -16 Q20 -2 0 12 Z"/>
-      </g>
-      <g transform="translate(762,524)" style="animation-delay:0.6s">
-        <path class="dd dd-thin" d="M0 14 Q-22 -2 -22 -18 Q-22 -32 0 -22 Q22 -32 22 -18 Q22 -2 0 14 Z"/>
-      </g>
-      <!-- fork + spoon -->
-      <g transform="translate(640,500)">
-        <line class="dd dd-med" x1="-16" y1="-44" x2="-16" y2="44"/>
-        <path class="dd dd-med" d="M-24 -44 L-24 -22 Q-16 -16 -8 -22 L-8 -44"/>
-        <line class="dd dd-med" x1="16" y1="-12" x2="16" y2="44"/>
-        <ellipse class="dd dd-med" cx="16" cy="-30" rx="11" ry="16"/>
-      </g>
-      <!-- small sparkles -->
-      <g transform="translate(784,298)" style="animation-delay:1.8s">
-        <path class="dd dd-thin" d="M0 -16 L1.8 -1.8 L16 0 L1.8 1.8 L0 16 L-1.8 1.8 L-16 0 L-1.8 -1.8 Z"/>
-      </g>
-      <g transform="translate(160,228)" style="animation-delay:0.4s">
-        <path class="dd dd-thin" d="M0 -14 L1.5 -1.5 L14 0 L1.5 1.5 L0 14 L-1.5 1.5 L-14 0 L-1.5 -1.5 Z"/>
-      </g>
-      <!-- squiggles -->
-      <path class="dd dd-thin" transform="translate(430,490)" d="M-60 0 Q-40 -14 -20 0 Q0 14 20 0 Q40 -14 60 0"/>
-      <path class="dd dd-thin" transform="translate(210,190)" style="animation-delay:.8s" d="M-40 0 Q-27 -12 -13 0 Q0 12 13 0 Q27 -12 40 0"/>
-      <path class="dd dd-thin" transform="translate(570,160)" d="M-30 0 Q-20 -10 -10 0 Q0 10 10 0 Q20 -10 30 0"/>
-      <!-- wine glass -->
-      <g transform="translate(820,470)">
-        <path class="dd dd-med" d="M-22 -44 Q-28 -20 0 -8 Q28 -20 22 -44 Z"/>
-        <line class="dd dd-med" x1="0" y1="-8" x2="0" y2="32"/>
-        <line class="dd dd-med" x1="-20" y1="32" x2="20" y2="32"/>
-      </g>
-      <!-- dots -->
-      <circle cx="572" cy="516" r="6" style="fill:var(--ink);opacity:.12"/>
-      <circle cx="592" cy="502" r="4" style="fill:var(--ink);opacity:.09"/>
-      <circle cx="612" cy="520" r="7" style="fill:var(--ink);opacity:.08"/>
-    </svg>
-  </div>
-  <div class="blog-center">
-    <div class="coming-soon-text">COMING SOON...</div>
-  </div>
-</div>
-
-<!-- ── Photography page ──────────────────────────────────── -->
-<div id="photography-page" class="gallery-page">
-  <div class="gallery-table" id="photography-table"></div>
-  <button class="gallery-add-btn owner-only" onclick="openAddPhoto('photography')">+ Add Photo</button>
-</div>
-
-<!-- ── Upload modal ──────────────────────────────────────── -->
-<div id="gallery-upload-modal" class="gallery-modal-overlay" onclick="closeAddPhoto(event)">
-  <div class="gallery-modal-box" onclick="event.stopPropagation()">
-    <button class="gallery-modal-close" onclick="closeAddPhoto(null)">&times;</button>
-    <div class="gallery-modal-title" id="gallery-modal-title">Add to Collection</div>
-    <label class="gallery-upload-area" id="gallery-upload-area">
-      <input type="file" accept="image/*" id="gallery-file-input" onchange="previewPhoto(event)" style="display:none">
-      <div id="gallery-upload-preview">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        <span>Click to upload a photo</span>
-      </div>
-    </label>
-    <input type="text" class="gallery-caption-input" id="gallery-caption-input" placeholder="Add a caption..." maxlength="80">
-    <div class="gallery-modal-actions">
-      <button class="gallery-modal-save" onclick="savePhoto()">Add to Collection</button>
-    </div>
-  </div>
-</div>
-
-<!-- ── Lightbox ───────────────────────────────────────────── -->
-<div id="gallery-lightbox" onclick="closeLightbox(event)">
-  <button id="lightbox-prev" class="lightbox-arrow lightbox-arrow-prev" onclick="lightboxPrev()">&#8592;</button>
-  <div class="lightbox-inner" onclick="event.stopPropagation()">
-    <button class="lightbox-close" onclick="closeLightbox(null)">&times;</button>
-    <div class="lightbox-polaroid">
-      <img id="lightbox-img" src="" alt="">
-      <div id="lightbox-caption" class="lightbox-caption"></div>
-    </div>
-    <button class="lightbox-delete owner-only" onclick="deleteCurrentPhoto()">Delete</button>
-  </div>
-  <button id="lightbox-next" class="lightbox-arrow lightbox-arrow-next" onclick="lightboxNext()">&#8594;</button>
-</div>
-
 <div id="about-page" class="about-page">
   <div class="about-inner">
     <div class="about-hero">
@@ -1663,14 +1196,6 @@ document.addEventListener('keydown',function(e){
       <button class="about-nav-btn about-travel" onclick="showTab('travel')">
         <span class="about-nav-label">TRAVEL</span>
         <span class="about-nav-sub">City guides &amp; recommendations</span>
-      </button>
-      <button class="about-nav-btn about-photo" onclick="showTab('photography')">
-        <span class="about-nav-label">PHOTOGRAPHY</span>
-        <span class="about-nav-sub">A visual journal</span>
-      </button>
-      <button class="about-nav-btn about-blog" onclick="showTab('blog')">
-        <span class="about-nav-label">BLOG</span>
-        <span class="about-nav-sub">Coming soon&hellip;</span>
       </button>
     </div>
   </div>
