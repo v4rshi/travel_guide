@@ -289,7 +289,9 @@ header{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-
 .about-nav-sub{font-family:'Space Grotesk',sans-serif;font-size:12px;color:var(--ink-soft);}
 .about-travel:hover{border-color:#4A7C59;background:#eff5f0;}.about-travel:hover .about-nav-label{color:#4A7C59;}
 @media(max-width:600px){
-  .about-wordmark{font-size:36px;}
+  .about-wordmark{font-size:clamp(22px,7vw,28px);}
+  .about-tagline{letter-spacing:.12em;font-size:10px;}
+  .about-globe .globe-img{width:72px;height:72px;}
   .about-inner{padding:40px 20px 60px;gap:28px;}
   .about-nav-grid{grid-template-columns:1fr;}
   .nav-replay-btn{font-size:9px;padding:5px 8px;}
