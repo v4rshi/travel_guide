@@ -6,7 +6,7 @@
 <title>Curated Worldwide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Homemade+Apple&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <style>
 :root{--paper:#FFFFFF;--ink:#1E2027;--ink-soft:#5C5F6B;--accent:#7B85C7;--line:#E8E4DC;--card:#FFFFFF;--radius:14px;--cat-eats:#C96A41;--cat-coffee:#B98A2E;--cat-shopping:#DB9CAA;--cat-todo:#7B85C7;--cat-metro:#3D7FC4;}
@@ -305,6 +305,20 @@ header{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-
 body:not(.owner) .owner-only{display:none!important;}
 .owner-pill{position:fixed;left:12px;bottom:12px;z-index:950;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;opacity:.85;}
 .owner-pill:hover{opacity:1;}
+
+/* Let's go: the boarding pass button */
+.lets-go{display:flex;justify-content:center;width:100%;padding:8px 0 4px;}
+.pass-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);}
+.pass-btn .pass{display:block;width:min(300px,70vw);height:auto;transform:rotate(-4deg);filter:drop-shadow(0 2px 2px rgba(30,32,39,.14)) drop-shadow(0 14px 16px rgba(30,32,39,.13));transition:transform .3s cubic-bezier(.2,.9,.3,1.2);}
+.pass-btn:hover .pass,.pass-btn:focus-visible .pass{transform:translateY(-6px) rotate(-2deg) scale(1.04);}
+.pass-clickme{position:absolute;right:-56px;top:-26px;display:flex;align-items:center;gap:2px;transform:rotate(4deg);transition:transform .25s ease,color .25s ease;}
+.pass-clickme .arrow{width:22px;height:15px;flex:none;align-self:flex-end;}
+.pass-clickme img{width:40px;height:auto;display:block;}
+.lets-go-label{font-family:'Homemade Apple',cursive;font-size:22px;line-height:1.6;transition:color .25s ease;}
+.pass-btn:hover .lets-go-label,.pass-btn:hover .pass-clickme,.pass-btn:focus-visible .lets-go-label{color:#9acd32;}
+.pass-btn:hover .pass-clickme{transform:rotate(-2deg) scale(1.05);}
+.pass-btn:focus-visible{outline:2px dashed #9acd32;outline-offset:8px;border-radius:12px;}
+@media(max-width:600px){.pass-clickme{right:-30px;top:-24px}.pass-clickme img{width:32px}.pass-clickme .arrow{width:18px;height:12px}}
 </style>
 </head>
 <body>
@@ -1192,10 +1206,12 @@ document.getElementById('carouselOverlay').addEventListener('click',e=>{if(e.tar
       <p class="about-label">A NOTE ON THIS PROJECT</p>
       <p class="about-text">Hi! I&rsquo;m Varshi. I spend a lot of time reading recommendation pieces, city guides, and curated long-form content &mdash; the kind written by people who actually live somewhere and care deeply about it. I wanted to make my own version of that: something I can iterate on, add to, and share as time passes. This is a living document of places and experiences that I genuinely love or want to remember. It will grow slowly and intentionally, and it is for you to use.</p>
     </div>
-    <div class="about-nav-grid">
-      <button class="about-nav-btn about-travel" onclick="showTab('travel')">
-        <span class="about-nav-label">TRAVEL</span>
-        <span class="about-nav-sub">City guides &amp; recommendations</span>
+    <!-- Let's go: my boarding pass opens the city guides -->
+    <div class="lets-go">
+      <button class="pass-btn" onclick="showTab('travel')" aria-label="Let's go: open the city guides">
+        <img class="pass" src="images/boarding-pass.webp" alt="" width="520" height="211">
+        <span class="pass-clickme" aria-hidden="true"><svg class="arrow" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 10c-14-7-31-4-44 9-3 3-6 7-8 12"/><path d="M5 34l2-13M5 34l12-5"/></svg><img src="images/click_me.png" alt="" width="96" height="92"></span>
+        <span class="lets-go-label">let&rsquo;s go</span>
       </button>
     </div>
   </div>
