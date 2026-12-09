@@ -370,16 +370,20 @@ body:not(.owner) .owner-only{display:none!important;}
 .plane-icon.globe-img{width:.72em;height:.72em;flex:none;margin:0;align-self:center;}
 .about-globe .globe-img{width:96px;height:96px;}
 @media(max-width:600px){.about-globe .globe-img{width:72px;height:72px;}}
+
+/* Top bar: no tabs. A "Home" button shows on city pages only. */
+.nav-back{align-self:center;display:none;align-items:center;gap:6px;padding:6px 14px 6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--paper);
+  font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;}
+.nav-back:hover{background:var(--ink);border-color:var(--ink);color:#fff;}
+body[data-tab="travel"] .nav-back{display:inline-flex;}
+@media(max-width:600px){.nav-back{margin-left:auto;}}
 </style>
 </head>
 <body>
 <nav id="binder-nav">
   <a class="nav-home" href="https://v4rshi.github.io/portfolio/" title="Back to my portfolio"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Portfolio</span></a>
   <span class="nav-brand">CURATED WORLDWIDE</span>
-  <div class="nav-tabs">
-    <button class="nav-tab active" data-tab="about" onclick="showTab('about')">HOME</button>
-    <button class="nav-tab" data-tab="travel" onclick="showTab('travel')">TRAVEL</button>
-  </div>
+  <button class="nav-back" type="button" onclick="showTab('about')" aria-label="Back to the home page"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Home</button>
 </nav>
 <a class="owner-pill owner-only" href="?edit=0" title="Switch to the visitor view">Edit mode &middot; exit</a>
 <div class="app" id="app" style="display:none">
@@ -1186,6 +1190,7 @@ Promise.all([openDB(),_domReady]).then(()=>{
 
 const TAB_PAGES={about:'about-page'};
 function showTab(name){
+  document.body.dataset.tab=name;
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
   const mapTog=document.getElementById('mapToggle');
   if(mapTog)mapTog.style.display=name==='travel'?'':'none';
