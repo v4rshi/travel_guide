@@ -341,13 +341,28 @@ body:not(.owner) .owner-only{display:none!important;}
 .polaroids:hover .polaroid:first-child{margin-left:0;}
 .polaroid:hover,.polaroid:focus-visible{z-index:6;transform:translateY(-16px) rotate(0deg) scale(1.06);}
 .polaroid:focus-visible{outline:2px dashed #9acd32;outline-offset:6px;}
-/* Phones: a row you swipe through */
+/* Phones: a small, nearly stacked fan; tapping opens the viewer below */
 @media(max-width:760px){
-  .polaroids{justify-content:flex-start;width:100vw;margin:0 -20px;padding:16px 24px 20px;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
-  .polaroids::-webkit-scrollbar{display:none;}
-  .polaroid,.polaroids:hover .polaroid{width:58vw;max-width:220px;margin-left:0;scroll-snap-align:center;}
+  .polaroids{padding:6px 0 10px;}
+  .polaroid,.polaroids:hover .polaroid{width:96px;margin-left:-58px;}
+  .polaroid:first-child,.polaroids:hover .polaroid:first-child{margin-left:0;}
   .polaroid:hover{transform:rotate(var(--r));}
 }
+/* Polaroid viewer (phones): blurred background, one polaroid at a time, arrows to move */
+.pl-box{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;
+  background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .25s ease;}
+.pl-box.on{opacity:1;}
+.pl-box[hidden]{display:none;}
+.pl-box .pl-photo{width:min(72vw,300px);transform:rotate(-2deg);filter:drop-shadow(0 4px 6px rgba(30,32,39,.16)) drop-shadow(0 20px 30px rgba(30,32,39,.18));}
+.pl-box .pl-photo img{display:block;width:100%;height:auto;}
+.pl-go{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:11px 20px;border-radius:999px;border:0;background:var(--ink);color:#fff;cursor:pointer;}
+.pl-arrow,.pl-x{position:absolute;display:flex;align-items:center;justify-content:center;border:0;background:#fff;color:var(--ink);border-radius:50%;cursor:pointer;
+  box-shadow:0 4px 14px rgba(30,32,39,.14);}
+.pl-arrow{top:50%;width:44px;height:44px;margin-top:-40px;}
+.pl-arrow svg{width:20px;height:20px;}
+.pl-prev{left:12px;}.pl-next{right:12px;}
+.pl-x{top:16px;right:16px;width:40px;height:40px;font-size:18px;}
+.pl-count{font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.1em;color:var(--ink-soft);}
 
 /* Spinning globe (replaces the line-drawn globe) */
 .globe-img{display:block;border-radius:50%;mix-blend-mode:multiply;}
@@ -1261,14 +1276,44 @@ document.getElementById('carouselOverlay').addEventListener('click',e=>{if(e.tar
         <button class="polaroid" data-city="dubai" style="--r:-4deg" aria-label="Open Dubai"><img src="images/polaroid-dubai.webp" alt="Dubai" width="480" height="600"></button>
         <button class="polaroid" data-city="copenhagen" style="--r:4deg" aria-label="Open Copenhagen"><img src="images/polaroid-copenhagen.webp" alt="Copenhagen" width="480" height="600"></button>
       </div>
+    <div class="pl-box" id="plBox" hidden role="dialog" aria-modal="true" aria-label="Cities">
+      <button class="pl-x" type="button" aria-label="Close">&#10005;</button>
+      <button class="pl-arrow pl-prev" type="button" aria-label="Previous city"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="pl-photo"><img id="plImg" src="" alt=""></div>
+      <p class="pl-count" id="plCount"></p>
+      <button class="pl-go" id="plGo" type="button">Visit city &rarr;</button>
+      <button class="pl-arrow pl-next" type="button" aria-label="Next city"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
     </div>
   </div>
 </div>
 
 <script>
-// Polaroids: click one to open that city's guide.
-document.querySelectorAll('.polaroid').forEach(p=>p.addEventListener('click',()=>{
-  const k=p.dataset.city; if(!CITIES[k]) return; showTab('travel'); switchCity(k);
-}));
+// Polaroids. Computer: click one to open that city. Phone: tap opens a viewer with arrows; "Visit" opens the city.
+(function(){
+  const pols=[...document.querySelectorAll('.polaroid')];
+  const box=document.getElementById('plBox'),img=document.getElementById('plImg'),go=document.getElementById('plGo'),count=document.getElementById('plCount');
+  const phone=window.matchMedia('(max-width:760px)');
+  let i=0;
+  function openCity(k){ if(!CITIES[k]) return; closeBox(); showTab('travel'); switchCity(k); }
+  function show(n){
+    i=(n+pols.length)%pols.length; const p=pols[i], k=p.dataset.city, name=CITIES[k]?CITIES[k].label:k;
+    img.src=p.querySelector('img').src; img.alt=name;
+    go.innerHTML='Visit '+name+' &rarr;'; count.textContent=(i+1)+' / '+pols.length;
+  }
+  function openBox(n){ show(n); box.hidden=false; requestAnimationFrame(()=>box.classList.add('on')); document.addEventListener('keydown',keys); }
+  function closeBox(){ box.classList.remove('on'); box.hidden=true; document.removeEventListener('keydown',keys); }
+  function keys(e){ if(e.key==='Escape')closeBox(); if(e.key==='ArrowLeft')show(i-1); if(e.key==='ArrowRight')show(i+1); }
+  pols.forEach((p,n)=>p.addEventListener('click',()=>{ phone.matches?openBox(n):openCity(p.dataset.city); }));
+  box.querySelector('.pl-prev').onclick=()=>show(i-1);
+  box.querySelector('.pl-next').onclick=()=>show(i+1);
+  box.querySelector('.pl-x').onclick=closeBox;
+  go.onclick=()=>openCity(pols[i].dataset.city);
+  box.querySelector('.pl-photo').onclick=()=>openCity(pols[i].dataset.city);
+  box.addEventListener('click',e=>{ if(e.target===box) closeBox(); });
+  let tx=null;
+  box.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+  box.addEventListener('touchend',e=>{ if(tx===null)return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40) show(i+(dx<0?1:-1)); tx=null; });
+})();
 </script>
 </body>
