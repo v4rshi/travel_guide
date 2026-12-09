@@ -321,8 +321,8 @@ body:not(.owner) .owner-only{display:none!important;}
 @media(max-width:600px){.pass-clickme{right:-30px;top:-24px}.pass-clickme img{width:32px}.pass-clickme .arrow{width:18px;height:12px}}
 
 /* Note + boarding pass side by side */
-.about-inner{max-width:860px;}
-.about-row{display:grid;grid-template-columns:1fr 300px;gap:36px;align-items:center;}
+.about-inner{max-width:720px;}
+.about-row{display:block;}
 .about-row .lets-go{padding:0;}
 .about-row .pass-btn .pass{width:300px;}
 @media(max-width:760px){
@@ -1256,14 +1256,6 @@ document.getElementById('carouselOverlay').addEventListener('click',e=>{if(e.tar
       <p class="about-label">A NOTE ON THIS PROJECT</p>
       <p class="about-text">Hi! I&rsquo;m Varshi. I love city guides written by people who actually live somewhere and care, so I&rsquo;m making my own: a living list of places I genuinely love. It grows slowly, and it&rsquo;s for you to use.</p>
       
-    </div>
-    <!-- Let's go: my boarding pass opens the city guides -->
-    <div class="lets-go">
-      <button class="pass-btn" onclick="showTab('travel')" aria-label="Let's go: open the city guides">
-        <img class="pass" src="images/boarding-pass.webp" alt="" width="1100" height="448">
-        <span class="pass-clickme" aria-hidden="true"><svg class="arrow" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 10c-14-7-31-4-44 9-3 3-6 7-8 12"/><path d="M5 34l2-13M5 34l12-5"/></svg><img src="images/click_me.png" alt="" width="96" height="92"></span>
-        <span class="lets-go-label">let&rsquo;s go</span>
-      </button>
     </div>
     </div>
     <!-- Polaroids: a fanned stack of cities. Click one to open that city (data-city must match a key in CITIES). --r is its tilt. -->
