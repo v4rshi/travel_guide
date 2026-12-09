@@ -325,27 +325,28 @@ body:not(.owner) .owner-only{display:none!important;}
 .about-row{display:grid;grid-template-columns:1fr 300px;gap:36px;align-items:center;}
 .about-row .lets-go{padding:0;}
 .about-row .pass-btn .pass{width:300px;}
-.about-hint{font-family:'Space Grotesk',sans-serif;font-size:12px;color:var(--ink-soft);margin:4px 0 0;}
-.hint-touch{display:none;}
 @media(max-width:760px){
   .about-row{grid-template-columns:1fr;gap:28px;}
   .about-row .pass-btn .pass{width:min(300px,72vw);}
 }
-/* Polaroids scattered around the page */
-.about-page{position:fixed;}
-.polaroids{position:absolute;inset:0;min-height:100%;pointer-events:none;}
-.polaroid{position:absolute;left:var(--l);top:var(--t);width:clamp(120px,11vw,160px);padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;touch-action:none;
-  transform:rotate(var(--r));filter:drop-shadow(0 2px 2px rgba(30,32,39,.14)) drop-shadow(0 12px 14px rgba(30,32,39,.14));transition:transform .25s cubic-bezier(.2,.9,.3,1.2);z-index:2;}
-.polaroid img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none;pointer-events:none;}
-.polaroid:hover{transform:rotate(calc(var(--r) * .4)) scale(1.06);}
-.polaroid.dragging{cursor:grabbing;transition:none;transform:rotate(calc(var(--r) * .4)) scale(1.08);}
+/* Polaroids: a fanned stack under the note */
+.city-stack{display:flex;flex-direction:column;align-items:center;gap:18px;}
+.polaroids{display:flex;justify-content:center;padding:10px 0 4px;}
+.polaroid{flex:none;width:170px;margin-left:-38px;padding:0;border:0;background:none;cursor:pointer;position:relative;
+  transform:rotate(var(--r));transform-origin:50% 90%;filter:drop-shadow(0 2px 2px rgba(30,32,39,.14)) drop-shadow(0 12px 14px rgba(30,32,39,.14));
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.2),margin .3s ease;}
+.polaroid:first-child{margin-left:0;}
+.polaroid img{display:block;width:100%;height:auto;}
+.polaroids:hover .polaroid{margin-left:-20px;}
+.polaroids:hover .polaroid:first-child{margin-left:0;}
+.polaroid:hover,.polaroid:focus-visible{z-index:6;transform:translateY(-16px) rotate(0deg) scale(1.06);}
 .polaroid:focus-visible{outline:2px dashed #9acd32;outline-offset:6px;}
-/* Narrower screens: no room at the sides, so the polaroids sit in a loose row under the note */
-@media(max-width:1100px),(pointer:coarse){
-  .hint-desk{display:none;}.hint-touch{display:inline;}
-  .polaroids{position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 4px;padding:0 16px 64px;min-height:0;pointer-events:auto;}
-  .polaroid{position:relative;left:auto;top:auto;width:min(150px,38vw);touch-action:auto;}
-  .polaroid:nth-child(even){margin-top:18px;}
+/* Phones: a row you swipe through */
+@media(max-width:760px){
+  .polaroids{justify-content:flex-start;width:100vw;margin:0 -20px;padding:16px 24px 20px;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .polaroids::-webkit-scrollbar{display:none;}
+  .polaroid,.polaroids:hover .polaroid{width:58vw;max-width:220px;margin-left:0;scroll-snap-align:center;}
+  .polaroid:hover{transform:rotate(var(--r));}
 }
 </style>
 </head>
@@ -1234,7 +1235,7 @@ document.getElementById('carouselOverlay').addEventListener('click',e=>{if(e.tar
     <div class="about-body">
       <p class="about-label">A NOTE ON THIS PROJECT</p>
       <p class="about-text">Hi! I&rsquo;m Varshi. I love city guides written by people who actually live somewhere and care, so I&rsquo;m making my own: a living list of places I genuinely love. It grows slowly, and it&rsquo;s for you to use.</p>
-      <p class="about-hint"><span class="hint-desk">Drag the polaroids around, or click one to visit that city.</span><span class="hint-touch">Tap a polaroid to visit that city.</span></p>
+      
     </div>
     <!-- Let's go: my boarding pass opens the city guides -->
     <div class="lets-go">
@@ -1245,49 +1246,24 @@ document.getElementById('carouselOverlay').addEventListener('click',e=>{if(e.tar
       </button>
     </div>
     </div>
-  </div>
-  <!-- Polaroids: scattered around the page. Drag them on a computer; click one to open that city.
-       data-city must match a key in CITIES. --l/--t place it (percent of the page), --r is its tilt. -->
-  <div class="polaroids">
-    <button class="polaroid" data-city="newyork" style="--l:4%;--t:10%;--r:-8deg" aria-label="Open New York"><img src="images/polaroid-newyork.webp" alt="New York" width="480" height="600"></button>
-    <button class="polaroid" data-city="copenhagen" style="--l:7%;--t:52%;--r:6deg" aria-label="Open Copenhagen"><img src="images/polaroid-copenhagen.webp" alt="Copenhagen" width="480" height="600"></button>
-    <button class="polaroid" data-city="stockholm" style="--l:84%;--t:6%;--r:7deg" aria-label="Open Stockholm"><img src="images/polaroid-stockholm.webp" alt="Stockholm" width="480" height="600"></button>
-    <button class="polaroid" data-city="sanfrancisco" style="--l:87%;--t:38%;--r:-5deg" aria-label="Open San Francisco"><img src="images/polaroid-sanfrancisco.webp" alt="San Francisco" width="480" height="600"></button>
-    <button class="polaroid" data-city="dubai" style="--l:83%;--t:70%;--r:4deg" aria-label="Open Dubai"><img src="images/polaroid-dubai.webp" alt="Dubai" width="480" height="600"></button>
+    <!-- Polaroids: a fanned stack of cities. Click one to open that city (data-city must match a key in CITIES). --r is its tilt. -->
+    <div class="city-stack">
+      <p class="about-label">PICK A CITY</p>
+      <div class="polaroids">
+        <button class="polaroid" data-city="newyork" style="--r:-6deg" aria-label="Open New York"><img src="images/polaroid-newyork.webp" alt="New York" width="480" height="600"></button>
+        <button class="polaroid" data-city="sanfrancisco" style="--r:5deg" aria-label="Open San Francisco"><img src="images/polaroid-sanfrancisco.webp" alt="San Francisco" width="480" height="600"></button>
+        <button class="polaroid" data-city="stockholm" style="--r:-2deg" aria-label="Open Stockholm"><img src="images/polaroid-stockholm.webp" alt="Stockholm" width="480" height="600"></button>
+        <button class="polaroid" data-city="dubai" style="--r:-4deg" aria-label="Open Dubai"><img src="images/polaroid-dubai.webp" alt="Dubai" width="480" height="600"></button>
+        <button class="polaroid" data-city="copenhagen" style="--r:4deg" aria-label="Open Copenhagen"><img src="images/polaroid-copenhagen.webp" alt="Copenhagen" width="480" height="600"></button>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
-// Polaroids: click to open that city; on a computer you can also drag them around the page.
-(function(){
-  const page=document.getElementById('about-page');
-  const wide=window.matchMedia('(min-width:1101px) and (pointer:fine)');
-  function openCity(k){ if(!CITIES[k]) return; showTab('travel'); switchCity(k); }
-  let held=null,sx=0,sy=0,sl=0,st=0,moved=false,z=10;
-  document.querySelectorAll('.polaroid').forEach(p=>{
-    p.addEventListener('click',e=>{ if(p.dataset.dragged){ delete p.dataset.dragged; return; } openCity(p.dataset.city); });
-    p.addEventListener('pointerdown',e=>{
-      if(!wide.matches||e.button!==0) return;
-      held=p;moved=false;sx=e.clientX;sy=e.clientY;sl=p.offsetLeft;st=p.offsetTop;
-    });
-  });
-  window.addEventListener('pointermove',e=>{
-    if(!held) return;
-    const dx=e.clientX-sx,dy=e.clientY-sy;
-    if(!moved&&Math.abs(dx)+Math.abs(dy)<6) return;
-    if(!moved){moved=true;held.classList.add('dragging');held.style.zIndex=++z;}
-    const W=page.clientWidth,H=Math.max(page.scrollHeight,page.clientHeight);
-    const x=Math.max(0,Math.min(W-held.offsetWidth,sl+dx)),y=Math.max(0,Math.min(H-held.offsetHeight,st+dy));
-    held.style.left=x+'px';held.style.top=y+'px';
-  });
-  window.addEventListener('pointerup',()=>{
-    if(!held) return;
-    held.classList.remove('dragging');
-    if(moved) held.dataset.dragged='1';
-    held=null;
-  });
-  // going back to the narrow layout: drop any dragged positions
-  wide.addEventListener&&wide.addEventListener('change',()=>document.querySelectorAll('.polaroid').forEach(p=>{p.style.left='';p.style.top='';}));
-})();
+// Polaroids: click one to open that city's guide.
+document.querySelectorAll('.polaroid').forEach(p=>p.addEventListener('click',()=>{
+  const k=p.dataset.city; if(!CITIES[k]) return; showTab('travel'); switchCity(k);
+}));
 </script>
 </body>
